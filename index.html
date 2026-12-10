@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>привет-Вова</title>
+    <style>
+      body {
+        display: grid;
+        min-height: 100vh;
+        min-height: 100dvh;
+        margin: 0;
+        padding: 1rem;
+        overflow-x: clip;
+        box-sizing: border-box;
+        place-items: center;
+        background: #171622;
+        font-family: system-ui, sans-serif;
+      }
+
+      .gold-backdrop {
+        --unit: clamp(5.5rem, 14vw, 11rem);
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        padding: 0 0 12vh 46vw;
+        perspective: 80rem;
+        pointer-events: none;
+      }
+
+      .gold-bar {
+        display: grid;
+        place-items: center;
+        width: calc(2 * var(--unit));
+        height: calc(1.18 * var(--unit));
+        transform: rotateX(-23deg) rotateY(-32deg) rotateZ(-14deg);
+        transform-style: preserve-3d;
+      }
+
+      .gold-face {
+        display: grid;
+        grid-area: 1 / 1;
+        place-items: center;
+        box-sizing: border-box;
+        width: calc(2 * var(--unit));
+        height: calc(1.18 * var(--unit));
+        border: 2px solid #fff2a1;
+        background: linear-gradient(132deg, #a96214 2%, #efb63a 22%, #ffe994 42%, #fff8cc 48%, #d49221 69%, #9a5610 96%);
+        box-shadow: inset 0 0 0 5px #98500d58, inset 0 0 1.3rem #fff1a966;
+        backface-visibility: hidden;
+      }
+
+      .gold-front { transform: translateZ(calc(0.27 * var(--unit))); }
+      .gold-back { transform: rotateY(180deg) translateZ(calc(0.27 * var(--unit))); }
+
+      .gold-top,
+      .gold-bottom {
+        height: calc(0.54 * var(--unit));
+        background: linear-gradient(155deg, #fff4ad, #dca22d 46%, #794108);
+      }
+
+      .gold-top { transform: rotateX(90deg) translateZ(calc(0.59 * var(--unit))); }
+      .gold-bottom { transform: rotateX(-90deg) translateZ(calc(0.59 * var(--unit))); }
+
+      .gold-right,
+      .gold-left {
+        width: calc(0.54 * var(--unit));
+        background: linear-gradient(155deg, #ffdb70, #b67716 56%, #663402);
+      }
+
+      .gold-right { transform: rotateY(90deg) translateZ(var(--unit)); }
+      .gold-left { transform: rotateY(-90deg) translateZ(var(--unit)); }
+
+      .gold-mark {
+        color: #693908;
+        font: 900 calc(0.24 * var(--unit)) / 1 system-ui, sans-serif;
+        letter-spacing: 0.1em;
+        text-shadow: 0 1px #fff3a2, 0 -1px #633304;
+      }
+
+      @media (max-width: 40rem) {
+        .gold-backdrop {
+          padding: 0 0 54vh 44vw;
+        }
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .gold-bar { animation: gold-spin 13s linear infinite; }
+        .paused-background .gold-bar { animation-play-state: paused; }
+      }
+
+      @keyframes gold-spin {
+        from { transform: rotateX(-23deg) rotateY(-32deg) rotateZ(-14deg); }
+        to { transform: rotateX(-23deg) rotateY(328deg) rotateZ(-14deg); }
+      }
+
+      main {
+        position: relative;
+        display: grid;
+        justify-items: center;
+        gap: clamp(0.9rem, 3vw, 1.65rem);
+        width: min(100%, 48rem);
+      }
+
+      .photo-frame {
+        position: relative;
+        width: min(100%, 20rem, 52vh);
+      }
+
+      .photo {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 1.1rem;
+        box-shadow: 0 0 3rem #de281d45;
+      }
+
+      .photo-frame::before,
+      .photo-frame::after {
+        position: absolute;
+        z-index: 1;
+        inset: 0;
+        border-radius: 1.1rem;
+        background: url('photo.jpg') center / cover;
+        opacity: 0;
+        pointer-events: none;
+        content: '';
+      }
+
+      .photo-frame::before {
+        clip-path: polygon(0 10%, 100% 10%, 100% 28%, 0 28%, 0 59%, 100% 59%, 100% 70%, 0 70%);
+        filter: hue-rotate(135deg) saturate(2.4);
+      }
+
+      .photo-frame::after {
+        clip-path: polygon(0 33%, 100% 33%, 100% 45%, 0 45%, 0 78%, 100% 78%, 100% 92%, 0 92%);
+        filter: hue-rotate(285deg) saturate(2.4);
+      }
+
+      button {
+        position: relative;
+        z-index: 2;
+        max-width: 100%;
+        padding: 0.6em 0.85em;
+        border: 0;
+        border-radius: 0.65em;
+        background: #d9ff76;
+        color: #171622;
+        font: 800 clamp(1.75rem, 7vw, 4.5rem) / 1.15 system-ui, sans-serif;
+        overflow-wrap: anywhere;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: #e8ffa9;
+      }
+
+      button:focus-visible {
+        outline: 3px solid white;
+        outline-offset: 6px;
+      }
+
+      #fireworks {
+        position: fixed;
+        z-index: 1;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+
+      body::before,
+      body::after {
+        position: fixed;
+        inset: 0;
+        opacity: 0;
+        pointer-events: none;
+        content: '';
+      }
+
+      body::before {
+        background:
+          radial-gradient(ellipse at 18% 72%, #d7ff00a6, transparent 38%),
+          radial-gradient(ellipse at 84% 26%, #ff008dce, transparent 40%),
+          repeating-conic-gradient(from 25deg at 50% 45%, #00e9ff73 0deg 1deg, transparent 2deg 13deg);
+      }
+
+      body::after {
+        z-index: 3;
+        background:
+          repeating-linear-gradient(0deg, #ab11c634 0px 1px, transparent 2px 6px),
+          radial-gradient(ellipse at center, transparent 38%, #480b38 79%, #100617);
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .impact main {
+          animation: screen-shake 1.55s cubic-bezier(0.25, 0.7, 0.4, 1);
+        }
+
+        .impact .photo {
+          animation: color-trails 1.6s ease-out;
+        }
+
+        .impact .photo-frame::before {
+          animation: image-slices 1.75s ease-out;
+        }
+
+        .impact .photo-frame::after {
+          animation: image-slices 1.45s ease-out reverse;
+        }
+
+        .impact::before {
+          animation: neon-sweep 2.4s ease-out;
+        }
+
+        .impact::after {
+          animation: edge-shadow 1.45s ease-out;
+        }
+      }
+
+      @keyframes screen-shake {
+        0% { transform: none; }
+        12% { transform: translate(-2.8vw, 2.2vh) rotate(-8deg) scale(1.13) skewX(5deg); }
+        27% { transform: translate(3vw, -1.6vh) rotate(7deg) scale(0.95) skewX(-5deg); }
+        45% { transform: translate(-2vw, 1vh) rotate(-4deg) scale(1.07); }
+        65% { transform: translate(1vw, -0.5vh) rotate(2deg) scale(1.025); }
+        84% { transform: rotate(-1deg); }
+        100% { transform: none; }
+      }
+
+      @keyframes color-trails {
+        0%, 100% { filter: none; }
+        16% { filter: saturate(1.65) drop-shadow(-14px 5px 0 #f13387aa) drop-shadow(14px -5px 0 #15d4ffaa); }
+        40% { filter: hue-rotate(-28deg) drop-shadow(10px -4px 0 #f1338799) drop-shadow(-10px 4px 0 #15d4ff99); }
+        67% { filter: drop-shadow(-5px 2px 0 #f1338766) drop-shadow(5px -2px 0 #15d4ff66); }
+      }
+
+      @keyframes edge-shadow {
+        0%, 100% { opacity: 0; }
+        22% { opacity: 0.66; }
+        65% { opacity: 0.24; }
+      }
+
+      @keyframes image-slices {
+        0%, 100% { opacity: 0; transform: none; }
+        14% { opacity: 0.94; transform: translateX(1.7rem) skewX(-12deg); }
+        38% { opacity: 0.78; transform: translateX(-1.3rem) scaleX(1.13); }
+        66% { opacity: 0.45; transform: translateX(0.65rem) skewX(5deg); }
+      }
+
+      @keyframes neon-sweep {
+        0% { opacity: 0; transform: scale(1.01); }
+        19% { opacity: 0.85; transform: scale(1.13) rotate(-5deg); }
+        60% { opacity: 0.52; transform: scale(1.25) rotate(6deg); }
+        100% { opacity: 0; transform: scale(1.4) rotate(12deg); }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="gold-backdrop" aria-hidden="true">
+      <div class="gold-bar">
+        <div class="gold-face gold-front"><span class="gold-mark">ГАЛДА</span></div>
+        <div class="gold-face gold-back"><span class="gold-mark">ГАЛДА</span></div>
+        <div class="gold-face gold-top"></div>
+        <div class="gold-face gold-bottom"></div>
+        <div class="gold-face gold-right"></div>
+        <div class="gold-face gold-left"></div>
+      </div>
+    </div>
+    <canvas id="fireworks" aria-hidden="true"></canvas>
+    <main>
+      <div class="photo-frame">
+        <img class="photo" src="photo.jpg" width="447" height="447" alt="Мальчик в пиксельных очках держит золотой слиток">
+      </div>
+      <button id="greeting" type="button" aria-live="polite">привет-Вова</button>
+    </main>
+    <audio id="clip" src="goldaaa.mp3" preload="auto"></audio>
+    <script>
+      const greeting = document.querySelector('#greeting');
+      const clip = document.querySelector('#clip');
+      const canvas = document.querySelector('#fireworks');
+      const paint = canvas.getContext('2d');
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      const colors = ['#ff944d', '#ffd166', '#fff4db', '#ffdc9b'];
+      const neon = ['#f5ff00', '#f623b1', '#19efff', '#91ff3f'];
+      const burstLayout = [[0.5, 0.47, 0, 1], [0.22, 0.31, 0.17, 0.68], [0.77, 0.65, 0.34, 0.78]];
+      const melody = [
+        [62, 2], [63, 1], [66, 1], [67, 2], [66, 1], [63, 1],
+        [62, 2], [69, 2], [67, 1], [66, 1], [63, 1], [62, 1],
+        [74, 2], [72, 1], [70, 1], [69, 2], [70, 1], [69, 1],
+        [67, 2], [66, 1], [63, 1], [62, 4],
+      ];
+      let frame;
+      let audio;
+      let activeSound;
+      let soundRequest = 0;
+      clip.volume = 0.65;
+
+      function showFireworks() {
+        if (!paint) return;
+        cancelAnimationFrame(frame);
+        const { width, height } = canvas.getBoundingClientRect();
+        const scale = Math.min(devicePixelRatio, 2);
+        canvas.width = width * scale;
+        canvas.height = height * scale;
+        paint.setTransform(scale, 0, 0, scale, 0, 0);
+
+        const unit = Math.min(width, height);
+        const animateNeon = !reducedMotion.matches;
+        const bursts = burstLayout.map(([x, y, delay, strength]) => {
+          function particles(count, minSpeed, maxSpeed) {
+            return Array.from({ length: count }, () => {
+              const angle = Math.random() * Math.PI * 2;
+              const speed = (minSpeed + Math.random() * (maxSpeed - minSpeed)) * unit * strength;
+              return { vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, size: Math.random() };
+            });
+          }
+
+          return {
+            x: x * width, y: y * height, delay, strength,
+            smoke: particles(14, 0.03, 0.21),
+            sparks: particles(100, 0.2, 1.15),
+            debris: particles(22, 0.12, 0.59),
+          };
+        });
+
+        function glow(x, y, radius, center) {
+          const gradient = paint.createRadialGradient(x, y, 0, x, y, radius);
+          gradient.addColorStop(0, center);
+          gradient.addColorStop(1, 'transparent');
+          paint.fillStyle = gradient;
+          paint.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+        }
+
+        function draw(elapsed) {
+          paint.clearRect(0, 0, width, height);
+          for (const { x, y, delay, strength, smoke, sparks, debris } of bursts) {
+            const age = elapsed - delay;
+            if (age < 0 || age >= 2.45) continue;
+            const spread = 1 - Math.exp(-age * 1.8);
+
+            paint.globalAlpha = Math.min(1, age * 5) * (1 - age / 2.45) ** 2 * 0.64;
+            for (const { vx, vy, size } of smoke) {
+              const radius = unit * strength * (0.04 + size * 0.07 + age * 0.045);
+              glow(x + vx * spread + age * 19, y + vy * spread - age * 38, radius, '#93848a');
+            }
+
+            if (age < 0.52) {
+              const radius = 4 + unit * strength * age * 1.05;
+              paint.globalAlpha = (1 - age / 0.52) ** 2 * 0.6;
+              paint.strokeStyle = '#fff4db';
+              paint.lineWidth = 2;
+              paint.beginPath();
+              paint.arc(x, y, radius, 0, Math.PI * 2);
+              paint.stroke();
+              paint.globalAlpha = (1 - age / 0.52) ** 4;
+              glow(x, y, unit * strength * (0.16 + age * 0.35), '#fff2c2');
+            }
+
+            if (animateNeon && age < 1.25) {
+              const radius = unit * strength * (0.08 + spread * 0.52);
+              paint.globalAlpha = (1 - age / 1.25) ** 1.45;
+              for (const [index, color] of neon.entries()) {
+                const angle = index * Math.PI / 2 + age * 1.9;
+                paint.strokeStyle = color;
+                paint.lineWidth = 2.5 * (1 - age / 1.25) + 0.8;
+                paint.beginPath();
+                paint.ellipse(x, y, radius, radius * 0.38, angle, 0, Math.PI * 1.25);
+                paint.stroke();
+              }
+            }
+
+            for (const [index, { vx, vy, size }] of sparks.entries()) {
+              const life = 0.42 + size * 1.28;
+              if (age >= life) continue;
+              const tail = Math.max(0, age - 0.065);
+              const distance = (1 - Math.exp(-age * 1.55)) / 1.55;
+              const tailDistance = (1 - Math.exp(-tail * 1.55)) / 1.55;
+              paint.globalAlpha = (1 - age / life) ** 1.35;
+              paint.strokeStyle = colors[index % colors.length];
+              if (age > life * 0.48) paint.strokeStyle = '#ff8945';
+              else if (animateNeon && index % 3 === 0) paint.strokeStyle = neon[index % neon.length];
+              paint.lineWidth = 0.8 + size * 2.4;
+              paint.beginPath();
+              paint.moveTo(x + vx * tailDistance, y + vy * tailDistance + unit * 0.34 * tail ** 2);
+              paint.lineTo(x + vx * distance, y + vy * distance + unit * 0.34 * age ** 2);
+              paint.stroke();
+            }
+
+            for (const { vx, vy, size } of debris) {
+              const life = 0.55 + size * 1.35;
+              if (age >= life) continue;
+              paint.save();
+              paint.globalAlpha = 1 - age / life;
+              paint.translate(x + vx * age, y + vy * age + unit * 0.53 * age ** 2);
+              paint.rotate(age * (size - 0.4) * 18);
+              paint.fillStyle = age < 0.3 ? '#ffb578' : '#655457';
+              paint.fillRect(-2, -1, 2 + size * 6, 1 + size * 3);
+              paint.restore();
+            }
+          }
+          paint.globalAlpha = 1;
+        }
+
+        if (!animateNeon) {
+          draw(0.52);
+          return;
+        }
+
+        const start = performance.now();
+        function animate(now) {
+          const elapsed = (now - start) / 1000;
+          draw(elapsed);
+          if (elapsed < 2.8) frame = requestAnimationFrame(animate);
+        }
+        frame = requestAnimationFrame(animate);
+      }
+
+      async function playSound(clipPlayback) {
+        const Audio = window.AudioContext || window.webkitAudioContext;
+        if (!Audio) return;
+        const request = ++soundRequest;
+        audio ??= new Audio();
+        await audio.resume();
+        if (request !== soundRequest) return;
+
+        const start = audio.currentTime + 0.02;
+        if (activeSound) {
+          activeSound.gain.setTargetAtTime(0, audio.currentTime, 0.01);
+        }
+        const mix = audio.createGain();
+        mix.gain.value = 0.48;
+        mix.connect(audio.destination);
+        activeSound = mix;
+
+        const noise = audio.createBuffer(1, Math.ceil(audio.sampleRate * 0.18), audio.sampleRate);
+        const samples = noise.getChannelData(0);
+        for (let i = 0; i < samples.length; i++) {
+          samples[i] = (2 * Math.random() - 1) * Math.exp(-7 * i / samples.length);
+        }
+        for (const [, , delay, strength] of burstLayout) {
+          const time = start + delay;
+          for (const [echo, volume] of [[0, 0.72], [0.08, 0.14], [0.21, 0.075]]) {
+            const hit = audio.createBufferSource();
+            const level = audio.createGain();
+            hit.buffer = noise;
+            level.gain.value = volume * strength;
+            hit.connect(level).connect(mix);
+            hit.start(time + echo);
+          }
+
+          const thump = audio.createOscillator();
+          const level = audio.createGain();
+          thump.frequency.setValueAtTime(92, time);
+          thump.frequency.exponentialRampToValueAtTime(38, time + 0.29);
+          level.gain.setValueAtTime(0, time);
+          level.gain.linearRampToValueAtTime(0.39 * strength, time + 0.012);
+          level.gain.exponentialRampToValueAtTime(0.001, time + 0.32);
+          thump.connect(level).connect(mix);
+          thump.start(time);
+          thump.stop(time + 0.33);
+        }
+
+        function playNote(pitch, time, duration, volume, type) {
+          const voice = audio.createOscillator();
+          const envelope = audio.createGain();
+          const end = time + duration;
+          voice.type = type;
+          voice.frequency.value = 440 * 2 ** ((pitch - 69) / 12);
+          envelope.gain.setValueAtTime(0, time);
+          envelope.gain.linearRampToValueAtTime(volume, time + 0.015);
+          envelope.gain.exponentialRampToValueAtTime(0.001, end);
+          voice.connect(envelope).connect(mix);
+          voice.start(time);
+          voice.stop(end);
+          return voice;
+        }
+
+        const clipStarted = await clipPlayback;
+        if (request !== soundRequest) {
+          mix.disconnect();
+          if (activeSound === mix) activeSound = undefined;
+          return;
+        }
+        const remainingClip = clipStarted ? Math.max(0, (clip.duration || 1.2) - clip.currentTime) : 0;
+        const step = 0.15;
+        const musicStart = Math.max(start + 0.45, audio.currentTime + remainingClip + 0.08);
+        let time = musicStart;
+        let lastNote;
+        for (const [pitch, beats] of melody) {
+          const duration = beats * step;
+          lastNote = playNote(pitch, time, duration * 0.97, 0.23, 'triangle');
+          playNote(pitch + 12, time, duration * 0.7, 0.055, 'triangle');
+          time += duration;
+        }
+        for (const [index, root] of [50, 50, 55, 50, 46, 45, 50, 50].entries()) {
+          const beat = musicStart + index * 4 * step;
+          playNote(root, beat, step * 1.8, 0.19, 'triangle');
+          playNote(root + 7, beat + 2 * step, step * 1.5, 0.11, 'triangle');
+        }
+        lastNote.addEventListener('ended', () => {
+          mix.disconnect();
+          if (activeSound === mix) activeSound = undefined;
+        }, { once: true });
+      }
+
+      greeting.addEventListener('click', () => {
+        greeting.textContent = 'вова пощел нахуй';
+        document.body.classList.remove('impact', 'paused-background');
+        void document.body.offsetWidth;
+        document.body.classList.add('impact');
+        showFireworks();
+        clip.currentTime = 0;
+        const clipPlayback = clip.play().then(() => true, () => false);
+        playSound(clipPlayback).catch(() => {});
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape') return;
+        document.body.classList.remove('impact');
+        document.body.classList.add('paused-background');
+        cancelAnimationFrame(frame);
+        paint?.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
+        clip.pause();
+        soundRequest++;
+        if (activeSound) activeSound.gain.setTargetAtTime(0, audio.currentTime, 0.01);
+      });
+    </script>
+  </body>
+</html>
